@@ -3,7 +3,7 @@
 **GitHub:** [issues with label `habit-tracker`](https://github.com/assertnotnull/agent-skills-addyosmani/issues?q=label%3Ahabit-tracker) (#1–#13)  
 **Details:** `tasks/plan.md` · **Spec:** `spec/SPEC-habit-tracker.md`
 
-- [ ] **Task 1:** Vite + Solid + Vitest scaffold — [#1](https://github.com/assertnotnull/agent-skills-addyosmani/issues/1)
+- [x] **Task 1:** Vite + Solid + Vitest scaffold — [#1](https://github.com/assertnotnull/agent-skills-addyosmani/issues/1)
 - [ ] **Task 2:** Domain types, local dates, Mon–Sun week — [#2](https://github.com/assertnotnull/agent-skills-addyosmani/issues/2)
 - [ ] **Task 3:** Backfill & completion helpers — [#3](https://github.com/assertnotnull/agent-skills-addyosmani/issues/3)
 - [ ] **Task 4:** Compute daily streaks — [#4](https://github.com/assertnotnull/agent-skills-addyosmani/issues/4)
