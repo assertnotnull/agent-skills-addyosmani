@@ -187,7 +187,7 @@ export const StreakBadge: Component<{ habitId: string }> = (props) => {
 
 Minimal single-page experience:
 
-1. **Today** — list habits due today (daily always; weekly shown every day until week target met, or always with progress `2/3` — **see Open Questions**).
+1. **Today** — daily habits always; weekly habits every day Mon–Sun with `x/N` until target met or week ends.
 2. **Streak** — numeric badge per habit.
 3. **Add/edit habit** — name, cadence type, weekly target when applicable.
 4. **This week** — simple way to toggle completions for Mon–Sun (backfill UI).
@@ -216,13 +216,13 @@ No charts, no multi-month calendar, no themes beyond readable defaults.
 | Native / installable wrapper | Browser storage is the chosen surface |
 | Streak “freeze” or grace days | User chose hard reset rules |
 
-## Open Questions
+## Resolved decisions (approved 2026-12-04)
 
-1. **Weekly habit on today list:** show every day until target met, or only on days user hasn’t “finished” the week? (Recommendation: show all week with `x/N` until Sunday or target met.)
-2. **Delete habit:** soft-delete keep history vs hard-delete wipe completions? (Recommendation: hard-delete habit + its completions for simplicity.)
-3. **App folder name / monorepo:** `habit-tracker/` at repo root OK in this skills learning repo?
-4. **Mid-week new weekly habit:** full `targetCount` due by first Sunday, or prorated target? (Recommendation: **full target** — simpler; document clearly.)
+1. **Weekly habit on today list:** Show every day Mon–Sun with progress `x/N` until target met or week ends.
+2. **Delete habit:** Hard-delete habit and all its completions.
+3. **App location:** `habit-tracker/` at repo root.
+4. **Mid-week new weekly habit:** Full `targetCount` due by the first Sunday (no proration); surfaced in UI copy if needed.
 
 ---
 
-**Status:** proposed — awaiting human approval before Plan (Phase 2).
+**Status:** approved — V1
