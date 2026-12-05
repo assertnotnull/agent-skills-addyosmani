@@ -1,4 +1,9 @@
-import { createMemo, createRoot, createStore } from "solid-js";
+import {
+  createMemo,
+  createRoot,
+  createStore,
+  type Accessor,
+} from "solid-js";
 import { toggleCompletion as toggleCompletionDomain } from "../domain/completions";
 import { todayLocal } from "../domain/dates";
 import { createId } from "../domain/ids";
@@ -43,19 +48,28 @@ function applyLoadResult(result: LoadResult): {
   };
 }
 
-function createHabitStore() {
+export interface HabitStore {
+  state: HabitStoreState;
+  habitViews: Accessor<
+    Array<{
+      habit: Habit;
+      doneToday: boolean;
+      streak: number;
+      weekly: { done: number; target: number } | null;
+    }>
+  >;
+  loadFromDisk: () => void;
+  addHabit: (name: string, cadence: Cadence) => void;
+  toggleToday: (habitId: string) => void;
+}
+
+function createHabitStore(): HabitStore {
   const [state, setState] = createStore<HabitStoreState>({
     habits: [],
     completions: [],
     today: todayLocal(),
     ready: false,
     notice: null,
-  });
-
-  const snapshot = (): PersistedState => ({
-    schemaVersion: LATEST_SCHEMA_VERSION,
-    habits: [...state.habits],
-    completions: [...state.completions],
   });
 
   const loadFromDisk = () => {
@@ -82,10 +96,15 @@ function createHabitStore() {
       cadence,
       createdAt: new Date().toISOString(),
     };
+    const doc: PersistedState = {
+      schemaVersion: LATEST_SCHEMA_VERSION,
+      habits: [...state.habits, habit],
+      completions: [...state.completions],
+    };
     setState((s) => {
       s.habits.push(habit);
     });
-    save(undefined, snapshot());
+    save(undefined, doc);
   };
 
   const toggleToday = (habitId: string) => {
@@ -95,10 +114,15 @@ function createHabitStore() {
       [...state.completions],
       new Date().toISOString(),
     );
+    const doc: PersistedState = {
+      schemaVersion: LATEST_SCHEMA_VERSION,
+      habits: [...state.habits],
+      completions: next,
+    };
     setState((s) => {
       s.completions = next;
     });
-    save(undefined, snapshot());
+    save(undefined, doc);
   };
 
   const habitViews = createMemo(() => {
@@ -128,8 +152,6 @@ function createHabitStore() {
     toggleToday,
   };
 }
-
-export type HabitStore = ReturnType<typeof createHabitStore>;
 
 let store: HabitStore | undefined;
 
